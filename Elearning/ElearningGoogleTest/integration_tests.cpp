@@ -1,5 +1,7 @@
 #include "Database.h"
 #include "StudentRepository.h"
+#include "StudentDomain.h"
+#include "StudentService.h"
 #include "Environment.h"
 #include "pch.h"
 
@@ -80,4 +82,35 @@ TEST(IntegrationTests, GetAllStudents)
 	EXPECT_TRUE(actual.value().size()!=0);
 	// Test 2 - Verificam diverse atribute pt minim un student
 	EXPECT_TRUE(actual.value()[0].getFirstName() != "");
+}
+
+TEST(DomainIntegrationTests, DeleteStudent)
+{
+	auto connection = Environment::getInstance()->getValue("ceva");
+	Database database(connection);
+	StudentRepository repo(database);
+	StudentDomain domain(repo);
+	// 1. Luam nr de studenti de dinainte de stergere
+	int nrInitial = domain.getAllStudents().value().size();
+	// 2. Apelam delete-ul
+	domain.deleteStudent(5000);
+	// 3. Luam nr de studenti de dupa stergere
+	int nrFinal = domain.getAllStudents().value().size();
+	EXPECT_EQ(nrFinal, nrInitial - 1);
+}
+
+TEST(ServiceIntegrationTests, DeleteStudent)
+{
+	auto connection = Environment::getInstance()->getValue("ceva");
+	Database database(connection);
+	StudentRepository repo(database);
+	StudentDomain domain(repo);
+	StudentService service(domain);
+	// 1. Luam nr de studenti de dinainte de stergere
+	int nrInitial = service.getAllStudents().value().size();
+	// 2. Apelam delete-ul
+	service.deleteStudent(5000);
+	// 3. Luam nr de studenti de dupa stergere
+	int nrFinal = service.getAllStudents().value().size();
+	EXPECT_EQ(nrFinal, nrInitial - 1);
 }

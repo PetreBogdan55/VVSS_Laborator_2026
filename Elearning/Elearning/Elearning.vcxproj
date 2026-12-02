@@ -111,7 +111,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
-      <AdditionalIncludeDirectories>RepositoryLayer/StudentRepositoryLayer;IntegrationLayer/Database;IntegrationLayer/Environment;IntegrationLayer/Logger;Utils;EntityLayer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>DomainLayer;ServiceLayer;RepositoryLayer/StudentRepositoryLayer;IntegrationLayer/Database;IntegrationLayer/Environment;IntegrationLayer/Logger;Utils;EntityLayer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -148,6 +148,8 @@
     <ClCompile Include="EntityLayer\User.cpp" />
     <ClCompile Include="EntityLayer\Student.cpp" />
     <ClCompile Include="RepositoryLayer\StudentRepositoryLayer\StudentRepository.cpp" />
+    <ClCompile Include="ServiceLayer\StudentService.cpp" />
+    <ClCompile Include="DomainLayer\StudentDomain.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IntegrationLayer\Database\Database.h" />
@@ -158,6 +160,8 @@
     <ClInclude Include="IntegrationLayer\Logger\LoggerSingleton.h" />
     <ClInclude Include="RepositoryLayer\StudentRepositoryLayer\IStudentRepository.h" />
     <ClInclude Include="RepositoryLayer\StudentRepositoryLayer\StudentRepository.h" />
+    <ClInclude Include="ServiceLayer\StudentService.h" />
+    <ClInclude Include="DomainLayer\StudentDomain.h" />
     <ClInclude Include="Utils\Helper.h" />
     <ClInclude Include="Utils\pch.h" />
   </ItemGroup>

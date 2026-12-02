@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "MockStudentRepository.h"
+#include "StudentService.h"
 
 // ⚠️ Este recomandat ca testele de mocking sa fie facute
 // in special pentru date care necesita conexiune reala, dar
@@ -65,7 +66,7 @@ TEST(MockTests, DeleteStudent)
 // * - extra pt fortarea unui parametru parametru neconstat
 // In momentul in care dam ca parametru un obiect, o sa folosim o functie lambda
 // unde setam toate atributele si ne asiguram ca toate coincid == testing::Truly
-TEST(MockTest, AddStudent)
+TEST(MockTests, AddStudent)
 {
 	MockStudentRepository mock;
 	Student student("Ion", "Popescu", "ion.popescu@unitbv.ro", "", "", "", 3);
@@ -76,4 +77,27 @@ TEST(MockTest, AddStudent)
 		}
 	)));
 	mock.addStudent(student);
+}
+
+TEST(DomainTestMock, GetStudentById)
+{
+	MockStudentRepository mock;
+	StudentDomain domain(mock);
+ 	int id = 5000;
+	Student student("Ion", "Popescu", "ion.popescu@unitbv.ro", "", "", "", 3, id);
+
+	EXPECT_CALL(mock, getStudentByID(id)).WillOnce(testing::Return(student));
+	domain.getStudentByID(id);
+}
+
+TEST(ServiceTestMock, GetStudentById)
+{
+	MockStudentRepository mock;
+	StudentDomain domain(mock);
+	StudentService service(domain);
+	int id = 5000;
+	Student student("Ion", "Popescu", "ion.popescu@unitbv.ro", "", "", "", 3, id);
+
+	EXPECT_CALL(mock, getStudentByID(id)).WillOnce(testing::Return(student));
+	service.getStudentByID(id);
 }

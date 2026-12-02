@@ -58,7 +58,7 @@
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <WarningLevel>Level3</WarningLevel>
       <LanguageStandard>stdcpp23</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)Elearning/IntegrationLayer/Environment/;$(SolutionDir)Elearning/IntegrationLayer/Database/;$(SolutionDir)Elearning/RepositoryLayer/StudentRepositoryLayer/;$(SolutionDir)Elearning/Utils/;$(SolutionDir)Elearning/IntegrationLayer/Logger/;$(SolutionDir)Elearning/EntityLayer/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Elearning/ServiceLayer/;$(SolutionDir)Elearning/DomainLayer/;$(SolutionDir)Elearning/IntegrationLayer/Environment/;$(SolutionDir)Elearning/IntegrationLayer/Database/;$(SolutionDir)Elearning/RepositoryLayer/StudentRepositoryLayer/;$(SolutionDir)Elearning/Utils/;$(SolutionDir)Elearning/IntegrationLayer/Logger/;$(SolutionDir)Elearning/EntityLayer/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
