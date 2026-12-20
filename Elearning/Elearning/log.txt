@@ -1,3 +1,2 @@
-[INFO]   [2026-10-16 11:31:48] - Eroare
-[WARNING][2026-10-16 11:31:48] - Eroare
-[ERROR]  [2026-10-16 11:31:48] - Eroare
+[INFO]   [2026-12-14 19:02:33] - Connected to the internet
+

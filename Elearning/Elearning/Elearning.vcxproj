@@ -40,7 +40,7 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
@@ -108,14 +108,16 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>OPENSSL_SUPPRESS_DEPRECATED;WIN32_LEAN_AND_MEAN;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp23</LanguageStandard>
-      <AdditionalIncludeDirectories>DomainLayer;ServiceLayer;RepositoryLayer/StudentRepositoryLayer;IntegrationLayer/Database;IntegrationLayer/Environment;IntegrationLayer/Logger;Utils;EntityLayer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>IntegrationLayer/Networking;C:\Program Files\FireDaemon OpenSSL 4\include;DomainLayer;ServiceLayer;RepositoryLayer/StudentRepositoryLayer;IntegrationLayer/Database;IntegrationLayer/Environment;IntegrationLayer/Logger;Utils;EntityLayer;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>C:\Program Files\FireDaemon OpenSSL 4\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>libcrypto.lib;libssl.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -147,21 +149,25 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="EntityLayer\User.cpp" />
     <ClCompile Include="EntityLayer\Student.cpp" />
+    <ClCompile Include="IntegrationLayer\Networking\Networking.cpp" />
     <ClCompile Include="RepositoryLayer\StudentRepositoryLayer\StudentRepository.cpp" />
     <ClCompile Include="ServiceLayer\StudentService.cpp" />
     <ClCompile Include="DomainLayer\StudentDomain.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="IntegrationLayer\Networking\httplib.h" />
     <ClInclude Include="IntegrationLayer\Database\Database.h" />
     <ClInclude Include="EntityLayer\User.h" />
     <ClInclude Include="EntityLayer\Student.h" />
     <ClInclude Include="IntegrationLayer\Environment\Environment.h" />
     <ClInclude Include="IntegrationLayer\Logger\Logger.h" />
     <ClInclude Include="IntegrationLayer\Logger\LoggerSingleton.h" />
+    <ClInclude Include="IntegrationLayer\Networking\Networking.h" />
     <ClInclude Include="RepositoryLayer\StudentRepositoryLayer\IStudentRepository.h" />
     <ClInclude Include="RepositoryLayer\StudentRepositoryLayer\StudentRepository.h" />
     <ClInclude Include="ServiceLayer\StudentService.h" />
     <ClInclude Include="DomainLayer\StudentDomain.h" />
+    <ClInclude Include="Utils\FileNotFoundException.h" />
     <ClInclude Include="Utils\Helper.h" />
     <ClInclude Include="Utils\pch.h" />
   </ItemGroup>
@@ -169,7 +175,17 @@
     <Text Include=".env" />
     <Text Include="log.txt" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\nlohmann.json.3.12.0\build\native\nlohmann.json.targets" Condition="Exists('..\packages\nlohmann.json.3.12.0\build\native\nlohmann.json.targets')" />
   </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\nlohmann.json.3.12.0\build\native\nlohmann.json.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\nlohmann.json.3.12.0\build\native\nlohmann.json.targets'))" />
+  </Target>
 </Project>

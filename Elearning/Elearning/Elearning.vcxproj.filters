@@ -45,6 +45,9 @@
     <ClCompile Include="DomainLayer\StudentDomain.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="IntegrationLayer\Networking\Networking.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils\pch.h">
@@ -83,9 +86,21 @@
     <ClInclude Include="DomainLayer\StudentDomain.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Utils\FileNotFoundException.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IntegrationLayer\Networking\httplib.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="IntegrationLayer\Networking\Networking.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="log.txt" />
     <Text Include=".env" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>
