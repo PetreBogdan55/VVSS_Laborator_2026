@@ -66,7 +66,7 @@ TEST(IntegrationTests, GetStudentById)
 	StudentRepository repo(database);
 	auto actual = repo.getStudentByID(5);
 	// Test 1 - Verificam ca student chiar exista (nu este null)
-	EXPECT_TRUE(actual.has_value());
+	ASSERT_TRUE(actual.has_value());
 	// Test 2 - Verificam diverse atribute
 	EXPECT_TRUE(actual.value().getFirstName() != "");
 }

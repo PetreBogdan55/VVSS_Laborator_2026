@@ -13,7 +13,7 @@ std::string Environment::getValue(const std::string& key) const
 {
 	std::ifstream file(".env");
 	if (!file.is_open())
-		return "";
+		throw FileNotFoundException("Nu exista fisierul de environment");
 	std::string line;
 	//while (!file.eof()) file >> line;
 	while (std::getline(file, line))
